@@ -1,8 +1,10 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 function Home() {
   const [destination, setDestination] = useState("");
 
+  const navigate = useNavigate();
  const destinations = [
   {
     name: "Manali",
@@ -27,13 +29,13 @@ function Home() {
 ];
 
   function handleSearch() {
-    if (!destination.trim()) {
-      alert("Please enter a destination");
-      return;
-    }
-
-    alert(`You searched for ${destination}`);
+  if (!destination.trim()) {
+    alert("Please enter a destination");
+    return;
   }
+
+  navigate(`/explore?destination=${encodeURIComponent(destination)}`);
+}
 
   return (
    <div style={{ textAlign: "center" }}>

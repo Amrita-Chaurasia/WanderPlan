@@ -2,13 +2,17 @@
 import { searchNearbyHotels } from "../services/places";
 import { searchDestination } from "../services/geoapify";
 import { calculateRoute } from "../services/routing";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import DestinationMap from "../components/DestinationMap";
+import { useSearchParams } from "react-router-dom";
 
 function Explore() {
     const navigate = useNavigate();
-  const [search, setSearch] = useState("");
+    const [searchParams] = useSearchParams();
+const initialDestination = searchParams.get("destination") || "";
+
+const [search, setSearch] = useState(initialDestination);
   const [origin, setOrigin] = useState("");
   const [travelMode, setTravelMode] = useState("drive");
 const [routeInfo, setRouteInfo] = useState(null);
@@ -68,6 +72,11 @@ const destinations = [
   } finally {
     setLoading(false);
   }
+  useEffect(() => {
+  if (initialDestination) {
+    handleSearch();
+  }
+}, []);
 };
 
 const handleRoute = async (destination) => {
