@@ -29,7 +29,7 @@ const handleGenerate = async (e) => {
 
   try {
     const response = await fetch(
-      "http://localhost:5000/api/itinerary/generate",
+      "https://wanderplan-1.onrender.com/api/itinerary/generate",
       {
         method: "POST",
         headers: {
